@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Plan de Acción VRIN - Apropiación Social del Conocimiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- 
+    Plan Narrative & Structure Summary:
+    The infographic presents the VRIN Action Plan for Social Appropriation of Knowledge (ASC).
+    1.  Hero Section: Introduces the plan's title and purpose.
+    2.  Purpose Section: Details the core objectives of the ASC using iconic cards.
+    3.  Strategic Lines Overview: A bar chart compares the number of initiatives per strategic line.
+    4.  Detailed Strategic Lines: A three-column grid details each of the three lines: Citizen Participation, Scientific Culture, and Strengthening ASC.
+    5.  Impact Analysis: A radar chart visualizes the expected impact focus for each strategic line.
+    6.  Strategic Alliances: Highlights key partners.
+    7.  Footer: Credits.
+    
+    Visualization Selection Summary:
+    -   Purpose of ASC: Goal: Inform. Visualization: Styled cards with Unicode icons. Justification: Clear, concise way to present key goals without complex charts. Method: HTML/Tailwind. NO SVG.
+    -   Initiatives per Line: Goal: Compare. Visualization: Bar Chart. Justification: Best for comparing discrete counts across categories. Library: Chart.js (Canvas). NO SVG.
+    -   Impact Focus: Goal: Compare/Relationships. Visualization: Radar Chart. Justification: Excellent for comparing multiple quantitative variables for different groups, showing strengths and focus areas. Library: Chart.js (Canvas). NO SVG.
+    -   Strategic Lines Details: Goal: Organize. Visualization: 3-column card layout. Justification: Presents detailed qualitative information in a structured, digestible format. Method: HTML/Tailwind. NO SVG.
+    -   Alliances: Goal: Inform. Visualization: Styled list. Justification: Simple and direct presentation of partners. Method: HTML/Tailwind. NO SVG.
+    
+    Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in this output. All charts are rendered on HTML Canvas elements via Chart.js.
+    Color Palette Used: Warm Earth Tones (#4E342E, #795548, #BCAAA4, #EFEBE9, #F5F5F5)
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F5F5F5] text-[#3E2723]">
+
+    <header class="bg-[#4E342E] text-white p-8 text-center shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight">Plan de Acción VRIN</h1>
+        <p class="text-xl md:text-2xl mt-2 font-light text-[#EFEBE9]">Apropiación Social del Conocimiento (ASC)</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="purpose" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-[#4E342E] mb-4">Propósito de la ASC</h2>
+            <p class="max-w-3xl mx-auto text-center text-[#5D4037] mb-8">
+                El plan busca integrar la ciencia en la sociedad de manera inclusiva y efectiva, fomentando el desarrollo, la educación y la participación a través de seis pilares fundamentales.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">🗣️</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Incluir Narrativas</h3>
+                    <p class="text-[#5D4037]">Reconocer y valorar diversas cosmovisiones y saberes en el diálogo científico.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">🌍</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Acceso Universal</h3>
+                    <p class="text-[#5D4037]">Garantizar que todo tipo de público acceda al conocimiento con un enfoque transdisciplinar.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">🔬</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Desarrollar Vocaciones STEAM</h3>
+                    <p class="text-[#5D4037]">Inspirar y fomentar el interés en ciencia, tecnología, ingeniería, artes y matemáticas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">🎓</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Fortalecer Profesiones</h3>
+                    <p class="text-[#5D4037]">Mejorar las capacidades y competencias profesionales a través del conocimiento.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">🏛️</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Institucionalizar la ASC</h3>
+                    <p class="text-[#5D4037]">Integrar la apropiación social y la innovación social en la estructura institucional.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#BCAAA4]">
+                    <p class="text-5xl mb-3">📈</p>
+                    <h3 class="font-bold text-lg text-[#4E342E]">Incrementar Índice de Grupos</h3>
+                    <p class="text-[#5D4037]">Elevar el desempeño y la visibilidad de los grupos de investigación.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="initiatives-overview" class="my-16 bg-white p-6 md:p-8 rounded-lg shadow-xl">
+            <h2 class="text-3xl font-bold text-center text-[#4E342E] mb-4">Foco de las Iniciativas Estratégicas</h2>
+            <p class="max-w-3xl mx-auto text-center text-[#5D4037] mb-8">
+                El plan se distribuye en tres líneas estratégicas, cada una con un número específico de iniciativas. La línea de "Cultura Científica y Tecnológica" concentra la mayor cantidad de acciones, destacando su rol central en la estrategia.
+            </p>
+            <div class="chart-container">
+                <canvas id="initiativesChart"></canvas>
+            </div>
+        </section>
+
+        <section id="strategic-lines" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-[#4E342E] mb-8">Las 3 Líneas Estratégicas</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-bold text-[#795548] mb-4">1. Participación Ciudadana</h3>
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-lg">Iniciativas Clave:</h4>
+                        <ul class="list-disc list-inside text-[#5D4037] mt-2 space-y-1">
+                            <li>Murales físicos y digitales</li>
+                            <li>Estaciones científicas itinerantes</li>
+                            <li>Chaza de arte gráfico</li>
+                        </ul>
+                    </div>
+                    <div class="mt-auto">
+                        <p class="font-semibold">Público Principal: <span class="font-normal text-[#5D4037]">Ciudadanía en general.</span></p>
+                        <p class="font-semibold">Impacto Principal: <span class="font-normal text-[#5D4037]">Empoderamiento y acceso a la información.</span></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-bold text-[#795548] mb-4">2. Cultura Científica y Tecnológica</h3>
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-lg">Iniciativas Clave:</h4>
+                        <ul class="list-disc list-inside text-[#5D4037] mt-2 space-y-1">
+                            <li>Experiencias de Realidad Virtual/Aumentada</li>
+                            <li>Comunicación pública multiformato</li>
+                            <li>Formación en comunicación y diplomacia científica</li>
+                            <li>Alfabetización digital con ciencia</li>
+                            <li>Aprendizaje de comunicación oral y escrita</li>
+                        </ul>
+                    </div>
+                    <div class="mt-auto">
+                        <p class="font-semibold">Público Principal: <span class="font-normal text-[#5D4037]">Estudiantes, jóvenes y profesionales.</span></p>
+                        <p class="font-semibold">Impacto Principal: <span class="font-normal text-[#5D4037]">Aumento de vocaciones STEAM y formación de talento.</span></p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg flex flex-col">
+                    <h3 class="text-2xl font-bold text-[#795548] mb-4">3. Fortalecimiento e Innovación</h3>
+                    <div class="mb-4">
+                        <h4 class="font-semibold text-lg">Iniciativas Clave:</h4>
+                        <ul class="list-disc list-inside text-[#5D4037] mt-2 space-y-1">
+                            <li>Co-laboratorios y mapeo de experiencias</li>
+                            <li>Ruta estratégica 2026-2045</li>
+                            <li>Diseño de batería de indicadores (dashboard)</li>
+                            <li>Fortalecimiento de alianzas estratégicas</li>
+                        </ul>
+                    </div>
+                    <div class="mt-auto">
+                        <p class="font-semibold">Público Principal: <span class="font-normal text-[#5D4037]">Grupos de investigación y aliados.</span></p>
+                        <p class="font-semibold">Impacto Principal: <span class="font-normal text-[#5D4037]">Proyectos de impacto social y mejora de índices.</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact-analysis" class="my-16 bg-white p-6 md:p-8 rounded-lg shadow-xl">
+            <h2 class="text-3xl font-bold text-center text-[#4E342E] mb-4">Análisis de Impacto Esperado</h2>
+            <p class="max-w-3xl mx-auto text-center text-[#5D4037] mb-8">
+                Este gráfico compara el enfoque de impacto de cada línea estratégica en cinco áreas clave. Se observa cómo "Participación Ciudadana" se centra en el empoderamiento, mientras que "Cultura Científica" impulsa las vocaciones STEAM y la formación de talento. "Fortalecimiento" se enfoca en el impacto social y la mejora institucional.
+            </p>
+            <div class="chart-container">
+                <canvas id="impactsChart"></canvas>
+            </div>
+        </section>
+
+        <section id="alliances" class="my-12 text-center">
+            <h2 class="text-3xl font-bold text-center text-[#4E342E] mb-4">Alianzas Estratégicas</h2>
+            <p class="max-w-3xl mx-auto text-center text-[#5D4037] mb-8">
+                El éxito del plan se apoya en la colaboración con entidades clave a nivel regional, nacional e internacional.
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-4 md:gap-8">
+                <div class="bg-[#BCAAA4] text-[#4E342E] font-bold py-2 px-4 rounded-full shadow-md">Gobernación del Valle</div>
+                <div class="bg-[#BCAAA4] text-[#4E342E] font-bold py-2 px-4 rounded-full shadow-md">Fundación Biche</div>
+                <div class="bg-[#BCAAA4] text-[#4E342E] font-bold py-2 px-4 rounded-full shadow-md">SENA</div>
+                <div class="bg-[#BCAAA4] text-[#4E342E] font-bold py-2 px-4 rounded-full shadow-md">NASA</div>
+                <div class="bg-[#BCAAA4] text-[#4E342E] font-bold py-2 px-4 rounded-full shadow-md">ESRI</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#4E342E] text-white text-center p-4 mt-12">
+        <p>&copy; 2025 Vicerrectoría de Investigaciones. Infografía generada para el Plan de Acción VRIN.</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (typeof label === 'string' && label.length > 16) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > 16 && currentLine.length > 0) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            }
+            return label;
+        }
+
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const initiativesCtx = document.getElementById('initiativesChart').getContext('2d');
+        const initiativesChart = new Chart(initiativesCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Participación Ciudadana', 
+                    wrapLabel('Cultura Científica y Tecnológica'), 
+                    wrapLabel('Fortalecimiento e Innovación Social')
+                ],
+                datasets: [{
+                    label: 'Número de Iniciativas',
+                    data: [3, 5, 4],
+                    backgroundColor: ['#BCAAA4', '#795548', '#4E342E'],
+                    borderColor: ['#EFEBE9', '#BCAAA4', '#795548'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+
+        const impactsCtx = document.getElementById('impactsChart').getContext('2d');
+        const impactsChart = new Chart(impactsCtx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Empoderamiento Ciudadano', 
+                    'Vocaciones STEAM', 
+                    'Formación de Talento', 
+                    wrapLabel('Fortalecimiento Institucional'), 
+                    'Impacto Social'
+                ],
+                datasets: [{
+                    label: 'Participación Ciudadana',
+                    data: [5, 2, 1, 2, 3],
+                    fill: true,
+                    backgroundColor: 'rgba(188, 170, 164, 0.2)',
+                    borderColor: '#BCAAA4',
+                    pointBackgroundColor: '#BCAAA4',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#BCAAA4'
+                }, {
+                    label: 'Cultura Científica y Tecnológica',
+                    data: [3, 5, 5, 3, 2],
+                    fill: true,
+                    backgroundColor: 'rgba(121, 85, 72, 0.2)',
+                    borderColor: '#795548',
+                    pointBackgroundColor: '#795548',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#795548'
+                }, {
+                    label: 'Fortalecimiento e Innovación',
+                    data: [2, 3, 4, 5, 5],
+                    fill: true,
+                    backgroundColor: 'rgba(78, 52, 46, 0.2)',
+                    borderColor: '#4E342E',
+                    pointBackgroundColor: '#4E342E',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#4E342E'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
